@@ -368,6 +368,7 @@ def handleBBHandlers(statements, filename, lineno, m):
     statements.append(BBHandlerNode(filename, lineno, m.group(1)))
 
 def handlePyLib(statements, filename, lineno, m):
+    bb.warn(f"fn: {filename} line: {lineno}, {m.group(1)} ... {m.group(2)}")
     statements.append(PyLibNode(filename, lineno, m.group(1), m.group(2)))
 
 def handleInherit(statements, filename, lineno, m):

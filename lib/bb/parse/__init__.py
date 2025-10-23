@@ -111,12 +111,17 @@ def supports(fn, data):
             return 1
     return 0
 
+import time
 def handle(fn, data, include=0, baseconfig=False):
     """Call the handler that is appropriate for this file"""
+    bb.warn(f"parse: {fn}")
+    start = time.perf_counter()
     for h in handlers:
         if h['supports'](fn, data):
             with data.inchistory.include(fn):
-                return h['handle'](fn, data, include, baseconfig)
+                res = h['handle'](fn, data, include, baseconfig)
+                bb.warn(f"time: {time.perf_counter() - start} sec\n")
+                return res
     raise ParseError("not a BitBake file", fn)
 
 def init(fn, data):
